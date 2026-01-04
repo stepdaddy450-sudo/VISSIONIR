@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@import "tailwindcss";
+
+:root{
+    font-family: "poppins", sans-serif;
+    color-scheme: dark;
+}
+
+/* Details button orange->red glow animation */
+@keyframes glowOrangeRed {
+  0%, 100% {
+    background-color: #f97316; /* Tailwind orange-500 */
+    box-shadow: 0 0 12px rgba(249,115,22,0.35);
+  }
+  50% {
+    background-color: #ff4d4d; /* red-ish */
+    box-shadow: 0 0 18px rgba(255,77,77,0.45);
+  }
+}
+
+.glow-animate:hover, .glow-animate:focus {
+  animation: glowOrangeRed 2.5s ease-in-out infinite;
+  color: #fff;
+}
+
+/* Moving gradient badge for discounts */
+.gradientBadge {
+  background: linear-gradient(90deg, #f97316, #ef4444, #8b5cf6);
+  background-size: 200% 200%;
+  color: #fff;
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+} 
